@@ -1,52 +1,49 @@
-# BentoPDF Simple
+# BentoPDF · Zentra Projects
 
-[![Versão](https://img.shields.io/badge/BentoPDF-2.8.12-5850ec)](https://github.com/alam00000/bentopdf/releases/tag/v2.8.12)
-[![Hospedagem](https://img.shields.io/badge/Vercel-Produ%C3%A7%C3%A3o-black?logo=vercel)](https://bentopdf-simple.vercel.app/pt)
-[![Licença](https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0-blue)](LICENSE)
+[![BentoPDF](https://img.shields.io/badge/BentoPDF-2.8.12-7569DF?style=for-the-badge)](https://github.com/alam00000/bentopdf/releases/tag/v2.8.12)
+[![Vercel](https://img.shields.io/badge/Vercel-Produção-171717?style=for-the-badge&logo=vercel)](https://bentopdf-simple.vercel.app/pt)
+[![AGPL-3.0](https://img.shields.io/badge/Licença-AGPL--3.0-6366F1?style=for-the-badge)](LICENSE)
 
-Implantação reproduzível da versão oficial **BentoPDF Simple v2.8.12**, auto-hospedada na Vercel. A distribuição mantém as ferramentas de PDF do projeto original e dispensa a página de marketing.
+Instância auto-hospedada de BentoPDF Simple, com a camada visual Zentra e a distribuição oficial preservada.
 
-**[Abrir BentoPDF em português](https://bentopdf-simple.vercel.app/pt)**
+**[Abrir ferramentas em português](https://bentopdf-simple.vercel.app/pt)** · [Changelog](CHANGELOG.md) · [Segurança](SECURITY.md)
 
-## Ambiente
+## Plataforma
 
-- HTML, CSS, JavaScript e WebAssembly, com processamento de PDFs no navegador.
-- Pacote oficial da release, fixado na versão 2.8.12.
-- Validação SHA-256 antes da extração.
-- Cabeçalhos e redirecionamentos oficiais para Vercel (CSP, COOP, COEP, entre outros).
-- Nenhuma credencial ou token necessário.
+- Interface Material 3 inspirada no padrão Zentra, com cantos arredondados, foco acessível, navegação discreta e responsividade.
+- Ferramentas originais do BentoPDF, executadas no navegador.
+- Versão oficial 2.8.12 Simple fixada por tamanho e SHA-256.
+- Extração em staging com validação de caminhos, tipos de arquivo, duplicatas e tamanho de expansão.
+- Cabeçalhos de segurança, isolamento entre origens e cache revalidável.
+- Páginas de transparência e condições de uso; licença e referência à fonte original.
+- Testes automatizados sem dependências Python externas.
 
-## Build local
+## Build e implantação
 
-Requisitos: Bash, curl, sha256sum e unzip (Linux, macOS com ferramentas GNU ou WSL).
+Requisitos: Bash, Python 3.9+, curl, sha256sum (GNU).
 
 ```bash
+python3 -m unittest discover -s tests -p 'test_*.py'
 bash build.sh
 ```
 
-O resultado fica em `dist/`. Sirva essa pasta usando um servidor HTTP local. Para preservar as funções que dependem de isolamento entre origens, use um servidor com os cabeçalhos de segurança definidos em `vercel.json`.
+O build verifica a exata distribuição oficial, executa os testes, extrai em staging, adiciona a camada local e entrega `dist/` somente após a validação.
 
-## Deploy na Vercel
+| Vercel | Configuração |
+|---|---|
+| Framework | Other |
+| Install Command | Vazio |
+| Build Command | `bash build.sh` |
+| Output Directory | `dist` |
 
-- Framework: Other (nenhum).
-- Install Command: vazio.
-- Build Command: `bash build.sh`.
-- Output Directory: `dist`.
+Os cabeçalhos de `vercel.json` preservam a compatibilidade WebAssembly, incluindo COOP/COEP. A política CSP do upstream é mantida; endurecimento adicional requer ensaios específicos. A instância Simple usa noindex para evitar duplicação do site de origem.
 
-O script baixa exclusivamente a distribuição Simple oficial e confere seu SHA-256. O arquivo ZIP e os arquivos gerados em `dist/` não são versionados neste repositório.
+## Privacidade e segurança
 
-## Origem e licença
+[Transparência](https://bentopdf-simple.vercel.app/zentra/privacy.html) · [Condições de uso](https://bentopdf-simple.vercel.app/zentra/terms.html)
 
-BentoPDF é um projeto de terceiros, mantido em [alam00000/bentopdf](https://github.com/alam00000/bentopdf).
-Este repositório contém os arquivos de implantação, não um fork integral do código-fonte do aplicativo. O código-fonte correspondente ao pacote publicado está na [tag oficial v2.8.12](https://github.com/alam00000/bentopdf/tree/v2.8.12).
+A hospedagem não introduz um backend próprio de upload, cadastro ou cobrança. Alguns mecanismos podem buscar recursos externos. Não há promessa de anonimato absoluto. Para reportar falhas, consulte [SECURITY.md](SECURITY.md), evitando dados privados em issues.
 
-A licença original AGPL-3.0 é preservada em [LICENSE](LICENSE); consulte [SOURCE.txt](SOURCE.txt).
+## Autoria e licença
 
-## Changelog
-
-### 2026-12-16 — implantação v2.8.12 Simple
-
-- Distribuição oficial fixada com checksum SHA-256.
-- Deploy de produção concluído; páginas inicial, português, mesclagem, compressão e PDF para Word responderam HTTP 200.
-- Mantidos a licença original e o link ao código-fonte.
-- Testes funcionais de cada operação com documentos reais ainda não realizados.
+O [BentoPDF original](https://github.com/alam00000/bentopdf) é um projeto de terceiros. Este repositório contém a configuração de implantação, a camada visual e os testes correspondentes. A distribuição original é obtida da release oficial; o [código-fonte correspondente](https://github.com/alam00000/bentopdf/tree/v2.8.12) permanece disponível sob [AGPL-3.0](LICENSE). Consulte também [SOURCE.txt](SOURCE.txt).

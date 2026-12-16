@@ -1,0 +1,28 @@
+name: Validate BentoPDF release
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test static build and archive integrity
+        run: bash build.sh
+      - name: Verify output
+        run: |
+          test -s dist/index.html
+          test -s dist/zentra/theme.css
+          test -s dist/zentra/privacy.html
+          test -s dist/llms.txt
+          test -s dist/SOURCE.txt

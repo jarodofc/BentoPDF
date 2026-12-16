@@ -1,0 +1,67 @@
+/* Zentra Projects overlay. Original BentoPDF functionality and colors remain intact. */
+:root {
+  --zentra-tone: #c8c7ff;
+  --zentra-border: rgba(188, 190, 230, 0.18);
+  --zentra-surface: #1b2030;
+  --zentra-surface-hover: #252b40;
+}
+nav[data-simple-nav="true"] {
+  top: 12px;
+  margin: 12px auto 0;
+  width: min(calc(100% - 24px), 1440px);
+  border: 1px solid var(--zentra-border);
+  border-radius: 24px;
+  background-color: rgba(24, 28, 43, .94);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+}
+@supports (backdrop-filter: blur(16px)) {
+  nav[data-simple-nav="true"] {
+    background-color: rgba(24, 28, 43, .82);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
+}
+body.lp #app { max-width: 1440px; }
+body.lp #tools-header { padding-top: clamp(1.5rem, 5vw, 4rem); margin-bottom: 2rem; }
+body.lp #tools-header h1 { letter-spacing: -.035em; line-height: 1.15; }
+body.lp #tools-header p { color: #b3bdd6; }
+body.lp #search-bar {
+  min-height: 52px;
+  border-radius: 28px;
+  border-color: var(--zentra-border);
+  background: var(--zentra-surface);
+  padding-right: 6rem;
+}
+body.lp #search-bar:focus { outline: 2px solid var(--zentra-tone); outline-offset: 2px; }
+body.lp #tool-grid .tool-card {
+  border-radius: 22px;
+  border: 1px solid var(--zentra-border);
+  background-color: var(--zentra-surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+body.lp #tool-grid .tool-card:hover {
+  background-color: var(--zentra-surface-hover);
+  border-color: #787fc2;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .25);
+}
+body.lp #tool-grid .tool-card:focus-visible,
+nav[data-simple-nav="true"] a:focus-visible,
+.zentra-meta a:focus-visible { outline: 2px solid var(--zentra-tone); outline-offset: 3px; }
+.zentra-meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: .65rem 1.25rem; width: min(calc(100% - 32px), 960px); margin: 2rem auto;
+  padding: 1rem 1.25rem; border: 1px solid var(--zentra-border);
+  border-radius: 20px; background: #1b2030; color: #b9c2d9; font-size: .86rem;
+}
+.zentra-meta a { color: #d7d8ff; text-decoration: none; }
+.zentra-meta a:hover { text-decoration: underline; }
+.zentra-credit { font-weight: 650; color: #f1f2ff; }
+@media (max-width: 600px) {
+  nav[data-simple-nav="true"] { top: 6px; margin-top: 6px; width: calc(100% - 12px); border-radius: 20px; }
+  body.lp #tools-header { margin-bottom: 1.5rem; }
+  body.lp #tool-grid .tool-card { border-radius: 18px; }
+  .zentra-meta { gap: .6rem 1rem; justify-content: flex-start; padding: .85rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.lp #tool-grid .tool-card { transition: none; }
+}

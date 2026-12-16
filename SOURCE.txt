@@ -1,5 +1,6 @@
-BentoPDF Simple v2.8.12 — unmodified official compiled application.
-License: AGPL-3.0-only.
-Corresponding source: https://github.com/alam00000/bentopdf/tree/v2.8.12
-Source archive: https://github.com/alam00000/bentopdf/archive/refs/tags/v2.8.12.tar.gz
+BentoPDF Simple v2.8.12, official compiled application with Zentra Projects deployment overlay.
+Original license: AGPL-3.0-only.
+Corresponding application source: https://github.com/alam00000/bentopdf/tree/v2.8.12
+Original source archive: https://github.com/alam00000/bentopdf/archive/refs/tags/v2.8.12.tar.gz
 Official release: https://github.com/alam00000/bentopdf/releases/tag/v2.8.12
+Source for deployment, CSS, transparency pages and HTML overlay: https://github.com/jarodofc/BentoPDF

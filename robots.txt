@@ -1,0 +1,4 @@
+# The self-hosted instance is not intended for search indexing.
+# X-Robots-Tag supplies noindex; crawlers may retrieve it to observe that directive.
+User-agent: *
+Disallow:

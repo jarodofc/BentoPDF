@@ -1,0 +1,10 @@
+# BentoPDF Simple — instância Zentra Projects
+
+Ferramentas de manipulação de PDF baseadas no BentoPDF Simple oficial v2.8.12. A interface oferece processamento no navegador sem cadastro ou cobrança próprios; certas funções podem depender de recursos externos.
+
+- [Ferramentas em português](https://bentopdf-simple.vercel.app/pt)
+- [Privacidade e transparência](https://bentopdf-simple.vercel.app/zentra/privacy.html)
+- [Condições de uso](https://bentopdf-simple.vercel.app/zentra/terms.html)
+- [Fonte correspondente e licença](https://bentopdf-simple.vercel.app/SOURCE.txt)
+- [Repositório da implantação e camada visual](https://github.com/jarodofc/BentoPDF)
+- [Projeto original](https://github.com/alam00000/bentopdf/tree/v2.8.12)
